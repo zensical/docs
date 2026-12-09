@@ -532,7 +532,7 @@ For more information, see the [plugin documentation][include-markdown] and [PyMd
 
 !!! note "The plugin must be configured as `mkdocs-jupyter`."
 
-_Since [0.1.6]_
+_Since [0.1.7]_
 
 Render Jupyter notebooks, with saved outputs, attachments, page metadata, and a table of contents. Python scripts and Markdown notebooks are also supported through Jupytext.
 
@@ -1343,7 +1343,7 @@ without using their original codebases.
 [0.1.1]: https://github.com/zensical/zensical/releases/tag/v0.1.1
 [0.1.3]: https://github.com/zensical/zensical/releases/tag/v0.1.3
 [0.1.4]: https://github.com/zensical/zensical/releases/tag/v0.1.4
-[0.1.6]: https://github.com/zensical/zensical/releases/tag/v0.1.6
+[0.1.7]: https://github.com/zensical/zensical/releases/tag/v0.1.7
 [Additional JavaScript]: ../../customization.md#additional-javascript
 [api-autonav]: https://github.com/tlambert03/mkdocs-api-autonav#configuration
 [audio]: https://github.com/jfcmontmorency/mkdocs-audio
