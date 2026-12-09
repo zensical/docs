@@ -528,6 +528,89 @@ For more information, see the [plugin documentation][include-markdown] and [PyMd
 
 ---
 
+### `jupyter`
+
+!!! note "The plugin must be configured as `mkdocs-jupyter`."
+
+_Since [0.1.7]_
+
+Render Jupyter notebooks, with saved outputs, attachments, page metadata, and a table of contents. Python scripts and Markdown notebooks are also supported through Jupytext.
+
+The notebook runtime must be installed separately:
+
+``` sh
+pip install "nbconvert>=7.2.9,<8" "jupytext>=1.13.8,<2"
+```
+
+For Python notebook execution, `ipykernel` must also be installed:
+
+``` sh
+pip install "ipykernel>=6,<8"
+```
+
+=== "`zensical.toml`"
+
+    ``` toml
+    [project.plugins.mkdocs-jupyter]
+    include_source = true
+    ```
+
+=== "`mkdocs.yml`"
+
+    ``` yaml
+    plugins:
+      - mkdocs-jupyter:
+          include_source: true
+    ```
+
+<div class="mdx-plugin-settings" markdown>
+
+| Setting | Default | Description |
+| ------- | ------- | ----------- |
+| `enabled` | `true` | Whether notebook processing is enabled. |
+| `include` | `["*.py", "*.ipynb", "*.md"]` | Source patterns selected for notebook processing. Markdown files must declare a Python kernel in Jupytext metadata. |
+| `ignore` | `[]` | Source patterns excluded from notebook processing. |
+| `execute` | `false` | Whether notebooks are executed before conversion. Only trusted notebooks should be executed. |
+| `execute_ignore` | `[]` | Source patterns excluded from execution; saved outputs are retained. |
+| `kernel_name` | `""` | Execution kernel override; otherwise the notebook's kernel is used. |
+| `allow_errors` | `true` | Whether execution errors are retained as notebook output instead of aborting the build. |
+| `markdown_cell_processor` | `jupyter` | Markdown cells are processed by nbconvert; with `mkdocs`, site Markdown extensions are applied instead. |
+| `include_source` | `false` | Whether the notebook source is published beside its page and exposed through `page.nb_url`. |
+| `ignore_h1_titles` | `false` | Whether notebook H1 headings are excluded from page-title selection. Headings remain in page content and the table of contents. |
+| `show_input` | `true` | Whether code inputs are shown. |
+| `no_input` | `false` | Whether code inputs and input/output prompts are hidden. |
+| `no_prompt` | `false` | Whether input/output prompts are hidden while cell content is retained. |
+| `remove_tag_config` | `{}` | Tag-removal options: `remove_cell_tags`, `remove_input_tags`, `remove_all_outputs_tags`, and `remove_single_output_tags`. |
+| `toc_depth` | `6` | Maximum heading level retained in the table of contents. |
+| `theme` | `""` | Notebook colors follow the site's color scheme; `light` or `dark` fixes the notebook theme. |
+| `dark_scheme` | `slate` | Site color scheme identified as dark when the notebook theme is automatic. |
+| `dark_selector` | `null` | Optional CSS selector matched against the notebook or its ancestors; matching selects dark colors. |
+| `highlight_extra_classes` | `""` | Additional classes applied to highlighted code and output containers. |
+| `include_requirejs` | `false` | Whether RequireJS is loaded for outputs such as widgets and Plotly. |
+| `mathjax_version` | `4` | MathJax major version: `2`, `3`, or `4`. |
+| `custom_mathjax_url` | `""` | URL of the selected MathJax component; otherwise a version-specific CDN URL is used. |
+| `custom_template` | `null` | Custom nbconvert template, relative to the project root. |
+| `html_exporter_options` | `{}` | Additional configurable nbconvert `HTMLExporter` traits, such as `embed_images` and `sanitize_html`. |
+| `data_files` | `{}` | Notebook source paths mapped to lists of project-relative files published beside the rendered page. |
+| `cache` | `true` | Whether converted notebooks are cached between builds. |
+| `cache_dir` | `.cache/mkdocs-jupyter` | Directory used for notebook conversion caches. |
+
+</div>
+
+**Differences**:
+
+- `page.nb_url` is exposed only when `include_source: true`. Download filenames are percent-encoded.
+- Jupytext format metadata is not exposed as page metadata; page settings must be placed in the first Markdown cell.
+- Only notebook sources inside `docs_dir` are supported. External `notebook_dirs` mounts are rejected.
+- `execute_include` is not supported. Execution exclusions can be configured through `execute_ignore`.
+- Unknown settings and invalid exporter options are rejected. Exporter templates, filters, and preprocessing are managed by the notebook pipeline; dedicated plugin settings must be used instead.
+- Only the first tag in each tag-removal list is applied, matching the upstream plugin. Empty lists are accepted.
+- During `zensical serve`, rebuilds are not triggered by changes to embedded images or custom notebook templates alone.
+
+For more information, see the [plugin documentation][jupyter].
+
+---
+
 ### `literate-nav`
 
 _Since [0.0.58]_
@@ -1260,6 +1343,7 @@ without using their original codebases.
 [0.1.1]: https://github.com/zensical/zensical/releases/tag/v0.1.1
 [0.1.3]: https://github.com/zensical/zensical/releases/tag/v0.1.3
 [0.1.4]: https://github.com/zensical/zensical/releases/tag/v0.1.4
+[0.1.7]: https://github.com/zensical/zensical/releases/tag/v0.1.7
 [Additional JavaScript]: ../../customization.md#additional-javascript
 [api-autonav]: https://github.com/tlambert03/mkdocs-api-autonav#configuration
 [audio]: https://github.com/jfcmontmorency/mkdocs-audio
@@ -1283,6 +1367,7 @@ without using their original codebases.
 [glightbox]: https://blueswen.github.io/mkdocs-glightbox/
 [glob patterns]: https://docs.rs/globset/latest/globset/#syntax
 [include-markdown]: https://pypi.org/project/mkdocs-include-markdown-plugin/7.3.0/
+[jupyter]: https://github.com/danielfrg/mkdocs-jupyter
 [literate-nav]: https://oprypin.github.io/mkdocs-literate-nav/
 [llmstxt]: https://pawamoy.github.io/mkdocs-llmstxt/
 [macros]: https://mkdocs-macros-plugin.readthedocs.io/en/latest/
