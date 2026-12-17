@@ -385,7 +385,7 @@ For more information, see [plugin documentation][gh-admonitions].
 
 ### `git-authors`
 
-_Since [0.1.4]_
+_Since [0.1.5]_
 
 Page and site authors are listed from surviving source lines with `git blame`.
 
@@ -1343,6 +1343,7 @@ without using their original codebases.
 [0.1.1]: https://github.com/zensical/zensical/releases/tag/v0.1.1
 [0.1.3]: https://github.com/zensical/zensical/releases/tag/v0.1.3
 [0.1.4]: https://github.com/zensical/zensical/releases/tag/v0.1.4
+[0.1.5]: https://github.com/zensical/zensical/releases/tag/v0.1.5
 [0.1.7]: https://github.com/zensical/zensical/releases/tag/v0.1.7
 [Additional JavaScript]: ../../customization.md#additional-javascript
 [api-autonav]: https://github.com/tlambert03/mkdocs-api-autonav#configuration
