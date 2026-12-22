@@ -84,6 +84,8 @@ extra_css:
 
 # Plugins
 plugins:
+  - glightbox:
+      auto_themed: true
   - search
   - tags
   - llmstxt:
@@ -164,8 +166,6 @@ markdown_extensions:
   - md_in_html
   - toc:
       permalink: true
-  - zensical.extensions.glightbox:
-      auto_themed: true
   - zensical.extensions.preview:
       targets:
         include:
