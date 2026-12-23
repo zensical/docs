@@ -985,7 +985,6 @@ Image path patterns, such as `images/*`, are matched using Python's `fnmatch` ru
 - File size: original image bytes are retained when optimization would not reduce the file size.
 - Cache format: cached images are keyed by source bytes and encoder settings. Existing Material caches are not reused.
 - File extensions: uppercase image file extensions are also recognized.
-- Preview: images are copied without optimization during `zensical serve`.
 
 For more information, see the [plugin documentation][optimize].
 
