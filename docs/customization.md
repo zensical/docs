@@ -231,7 +231,7 @@ templates and partials of the same name as they are provided by Zensical.
 Likewise, it's important to know what files exist if you want to _add_ your
 new templates or partials:
 
-``` .sh
+``` sh
 .
 ├─ .icons/                             # Icon sets
 ├─ assets/
