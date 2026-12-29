@@ -1072,6 +1072,7 @@ Generate RSS and JSON feeds for new and updated pages.
 
 **Differences**:
 
+- For `match_path`, the [Rust regex syntax](https://docs.rs/regex/latest/regex/#syntax) is used. Lookahead, lookbehind and backreferences are unsupported.
 - Zensical ignores `cache_dir` and does not fetch remote images for RSS
   enclosures.
 - Zensical ignores `use_material_social_cards`; generated social cards are not
