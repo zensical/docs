@@ -60,9 +60,15 @@ directory URLs, and navigation configuration remain unchanged.
 
 ### Unsupported settings
 
-The following `mkdocs.yml` settings are not yet supported in Zensical:
+Some settings are accepted without equivalent MkDocs behavior:
 
-- `hooks`
+- `hooks` is ignored; Python hook files are not executed.
+- `edit_uri_template` is accepted but is not used to generate edit links.
+- `theme.static_templates` is replaced with `404.html` and `sitemap.xml`.
+- `theme.locale` does not select interface translations. Other custom theme values can be unavailable in templates.
+- `remote_branch` and `remote_name` do not configure a Zensical deployment command.
+
+Further differences apply to inherited lists, paths, edit links, Markdown defaults, plugins, and strict mode. Every MkDocs setting is covered in the [configuration comparison].
 
 ## Build and preview
 
@@ -131,6 +137,7 @@ When moving older or extensively customized overrides:
 [Classic theme dark]: ../../assets/screenshots/theme-classic-dark.png#gh-dark-mode-only
 [command-line reference]: ../../usage/cli.md
 [configuration reference]: ../../setup/basics.md
+[configuration comparison]: index.md#complete-mkdocs-settings-inventory
 [docs_dir]: ../../setup/basics.md#docs_dir
 [draft_docs]: ../../setup/basics.md#draft_docs
 [Editor]: ../../assets/screenshots/editor.png#gh-light-mode-only
@@ -147,4 +154,5 @@ When moving older or extensively customized overrides:
 [tests]: https://docs.rs/minijinja/latest/minijinja/tests/index.html#functions
 [use_directory_urls]: ../../setup/basics.md#use_directory_urls
 [variant]: #theme-variant
+[validation comparison]: index.md#validation
 [Zensical Studio]: https://zensical.org/studio
